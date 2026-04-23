@@ -1,0 +1,66 @@
+/* ScoreBar.css */
+.score-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.score-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.score-bar-label {
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-family: var(--font-main);
+}
+
+.score-bar-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.score-bar-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 100px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  animation: fillBar 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+}
+
+.score-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes fillBar {
+  from { width: 0; }
+}
+
+.score-bar-detail {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  opacity: 0.8;
+}
+

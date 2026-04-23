@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: research-paper-evaluator
+    env: python
+    buildCommand: |
+      # 1. Install Backend Dependencies
+      pip install -r backend/requirements.txt
+      # 2. Build Frontend
+      cd frontend && npm install && npm run build && cd ..
+    startCommand: |
+      cd backend && gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: FLASK_ENV
+        value: production
